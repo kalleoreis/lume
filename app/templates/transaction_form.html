@@ -1,16 +1,16 @@
 {% extends "base.html" %}{% block title %}Movimentação{% endblock %}{% block content %}
-<div class="heading"><div><p class="eyebrow">LANÇAMENTO</p><h1>{{ 'Editar movimentação' if t else 'Nova movimentação' }}</h1><p class="muted">Registre receitas, despesas ou transferências entre suas próprias contas.</p></div></div>
+<div class="heading"><div><p class="eyebrow">LANÇAMENTO</p><h1>{{ 'Editar Movimentação' if t else 'Nova Movimentação' }}</h1><p class="muted">Registre receitas, despesas ou transferências entre suas próprias contas.</p></div></div>
 <form class="panel form-grid" method="post">
 <label>Tipo<select name="kind" id="kind" required><option value="income" {% if t and t.kind=='income' %}selected{% endif %}>Receita</option><option value="expense" {% if t and t.kind=='expense' %}selected{% endif %}>Despesa</option><option value="transfer" {% if t and t.kind=='transfer' %}selected{% endif %}>Transferência</option></select></label>
 <label>Descrição<input name="description" maxlength="180" required value="{{ t.description if t else '' }}" placeholder="Ex.: Mercado, salário, transferência"></label>
 <label>Valor (R$)<input name="amount" required inputmode="decimal" placeholder="0,00" value="{{ ('%.2f'|format(t.amount_cents/100)).replace('.',',') if t else '' }}"></label>
 <label>Data<input type="date" name="occurred_on" required value="{{ t.occurred_on.isoformat() if t else today }}"></label>
-<label>Conta de origem / recebimento<select name="account_id" required>{% for a in accounts %}<option value="{{ a.id }}" {% if t and t.account_id==a.id %}selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></label>
-<label id="destination-wrap">Conta de destino<select name="destination_account_id"><option value="">Selecione</option>{% for a in accounts %}<option value="{{ a.id }}" {% if t and t.destination_account_id==a.id %}selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></label>
+<label>Conta de Origem · Recebimento<select name="account_id" required>{% for a in accounts %}<option value="{{ a.id }}" {% if t and t.account_id==a.id %}selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></label>
+<label id="destination-wrap">Conta de Destino<select name="destination_account_id"><option value="">Selecione</option>{% for a in accounts %}<option value="{{ a.id }}" {% if t and t.destination_account_id==a.id %}selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></label>
 <label id="category-wrap">Categoria<select name="category_id"><option value="">Selecione</option>{% for c in categories %}{% if c.kind in ('both','income' if t and t.kind=='income' else 'expense') %}<option value="{{ c.id }}" data-kind="{{ c.kind }}" {% if t and t.category_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endif %}{% endfor %}</select></label>
-<label id="method-wrap">Forma de pagamento<select name="payment_method"><option value="">Selecione</option>{% for k,v in methods.items() %}<option value="{{ k }}" {% if t and t.payment_method==k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label id="method-wrap">Forma de Pagamento<select name="payment_method"><option value="">Selecione</option>{% for k,v in methods.items() %}<option value="{{ k }}" {% if t and t.payment_method==k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
 <label class="full">Observações<textarea name="notes" rows="3">{{ t.notes if t else '' }}</textarea></label>
-<div class="full actions"><button class="primary">Salvar movimentação</button><a class="secondary linkbtn" href="{{ url_for('main.transactions') }}">Cancelar</a></div>
+<div class="full actions"><button class="primary">Salvar Movimentação</button><a class="secondary linkbtn" href="{{ url_for('main.transactions') }}">Cancelar</a></div>
 </form>
 <script>
 (function(){const k=document.getElementById('kind');function sync(){const transfer=k.value==='transfer',income=k.value==='income';document.getElementById('destination-wrap').hidden=!transfer;document.getElementById('category-wrap').hidden=transfer;document.getElementById('method-wrap').hidden=transfer||income;document.querySelector('[name=destination_account_id]').required=transfer;document.querySelector('[name=category_id]').required=!transfer;document.querySelector('[name=payment_method]').required=k.value==='expense';}k.addEventListener('change',sync);sync();})();

@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% block title %}Movimentação da Caixinha{% endblock %}{% block content %}
-<div class="heading"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h1>{{ pocket.name }}</h1><p class="muted">{% if pocket.parent_account %}Conta vinculada: {{ pocket.parent_account.name }}{% else %}Sem conta vinculada{% endif %} · Saldo atual da Caixinha: <b>{{ money(current) }}</b></p></div></div>
+<div class="heading"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h1>{{ pocket.name }}</h1><p class="muted">{% if pocket.parent_account %}Conta Vinculada: {{ pocket.parent_account.name }}{% else %}Sem Conta Vinculada{% endif %} · Saldo atual da Caixinha: <b>{{ money(current) }}</b></p></div></div>
 <form class="panel form-grid" method="post">
 <label>Tipo<select name="kind" required>
 <option value="deposit" {{ 'selected' if selected_kind=='deposit' }}>Aporte (sai do saldo principal)</option>
 <option value="withdrawal" {{ 'selected' if selected_kind=='withdrawal' }}>Retirada · Transferência (sai da Caixinha)</option>
 <option value="yield_real" {{ 'selected' if selected_kind=='yield_real' }}>Rendimento real creditado na Caixinha</option>
 </select></label>
-<label>Destino da retirada<select name="destination">
-{% if pocket.parent_account %}<option value="account">Conta vinculada ({{ pocket.parent_account.name }})</option>{% else %}<option value="account">Fora do app (dinheiro externo)</option>{% endif %}
+<label>Destino da Retirada<select name="destination">
+{% if pocket.parent_account %}<option value="account">Conta vinculada ({{ pocket.parent_account.name }})</option>{% else %}<option value="account">Fora do App (Dinheiro Externo)</option>{% endif %}
 {% for o in others %}<option value="pocket:{{ o.id }}">Outra Caixinha: {{ o.name }}</option>{% endfor %}
 </select></label>
 <label>Valor (R$)<input name="amount" inputmode="decimal" required placeholder="0,00" value="{{ amount_value }}"></label>
@@ -15,6 +15,6 @@
 <label>Descrição<input name="description" maxlength="180" placeholder="Ex.: Aporte mensal / rendimento do mês"></label>
 <label class="full">Observações<textarea name="notes" rows="3"></textarea></label>
 <div class="full"><p class="muted">Se houver conta vinculada, o aporte sai dela; sem vínculo, o aporte é dinheiro externo e não mexe em nenhuma conta. Retirada tira o valor da Caixinha e manda para o destino escolhido. Rendimento real aumenta somente a Caixinha. Não lance o mesmo aporte ou retirada novamente como transferência comum.</p></div>
-<div class="full actions"><button class="primary">Salvar movimentação</button><a class="secondary linkbtn" href="{{ url_for('main.pockets') }}">Cancelar</a></div>
+<div class="full actions"><button class="primary">Salvar Movimentação</button><a class="secondary linkbtn" href="{{ url_for('main.pockets') }}">Cancelar</a></div>
 </form>
 {% endblock %}

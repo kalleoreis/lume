@@ -1,12 +1,12 @@
 {% extends "base.html" %}{% block title %}Pagar fatura{% endblock %}{% block content %}
 <div class="heading"><div><p class="eyebrow">PAGAMENTO</p><h1>Fatura {{ month.strftime('%m/%Y') }}</h1><p class="muted">{{ card.name }} •••• {{ card.last_four }}</p></div></div>
-<div class="stats"><article><small>Total da fatura</small><strong>{{ money(total) }}</strong></article><article><small>Já pago</small><strong>{{ money(paid) }}</strong></article><article><small>Saldo restante</small><strong>{{ money(remaining) }}</strong></article></div>
+<div class="stats"><article><small>Total da Fatura</small><strong>{{ money(total) }}</strong></article><article><small>Já Pago</small><strong>{{ money(paid) }}</strong></article><article><small>Saldo Restante</small><strong>{{ money(remaining) }}</strong></article></div>
 <form class="panel form-grid" method="post">
-<label>Valor pago (R$)<input name="amount" inputmode="decimal" required value="{{ ('%.2f'|format(remaining/100)).replace('.',',') }}"></label>
-<label>Conta de origem<select name="account_id" required>{% for a in accounts %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
-<label>Data do pagamento<input type="date" name="paid_on" value="{{ today }}" required></label>
+<label>Valor Pago (R$)<input name="amount" inputmode="decimal" required value="{{ ('%.2f'|format(remaining/100)).replace('.',',') }}"></label>
+<label>Conta de Origem<select name="account_id" required>{% for a in accounts %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+<label>Data do Pagamento<input type="date" name="paid_on" value="{{ today }}" required></label>
 <label>Observações<input name="notes" placeholder="Opcional"></label>
 <div class="full"><p class="muted">O pagamento reduz o saldo da conta escolhida, mas não cria uma segunda despesa. As despesas são reconhecidas pelas parcelas da compra nas respectivas faturas.</p></div>
-<div class="full actions"><button class="primary">Confirmar pagamento</button><a class="secondary linkbtn" href="{{ url_for('main.invoices') }}">Cancelar</a></div>
+<div class="full actions"><button class="primary">Confirmar Pagamento</button><a class="secondary linkbtn" href="{{ url_for('main.invoices') }}">Cancelar</a></div>
 </form>
 {% endblock %}

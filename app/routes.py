@@ -116,7 +116,7 @@ def account_form(aid=None):
                 if a:
                     a.name=name; a.institution=request.form.get("institution","").strip(); a.account_type=typ
                     a.notes=request.form.get("notes","")
-                    # Saldo inicial só pode ser alterado se ainda não houver movimentações nessa conta.
+                    # Saldo Inicial só pode ser alterado se ainda não houver movimentações nessa conta.
                     if not Transaction.query.filter((Transaction.account_id==a.id)|(Transaction.destination_account_id==a.id)).first():
                         a.balance_cents=cents
                 else:
@@ -464,7 +464,7 @@ def pocket_delete(pid):
     pocket=SavingsPocket.query.get_or_404(pid)
     current=pocket_balance(pocket,pocket.movements)
     if current!=0:
-        flash("Para excluir, a Caixinha precisa estar com saldo atual zero. Use Retirar / transferir para tirar todo o dinheiro primeiro; se quiser preservar o histórico, desative-a.","error")
+        flash("Para excluir, a Caixinha precisa estar com saldo atual zero. Use Retirar · Transferir para tirar todo o dinheiro primeiro; se quiser preservar o histórico, desative-a.","error")
         return redirect(url_for("main.pockets"))
     # A exclusão só é permitida sem saldo pendente. O histórico dessa Caixinha será removido.
     PocketMovement.query.filter_by(pocket_id=pocket.id).delete()

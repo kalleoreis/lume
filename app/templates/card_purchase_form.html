@@ -1,14 +1,14 @@
-{% extends "base.html" %}{% block title %}Nova compra no cartão{% endblock %}{% block content %}
-<div class="heading"><div><p class="eyebrow">COMPRA NO CRÉDITO</p><h1>Registrar compra</h1><p class="muted">O aplicativo divide o valor em parcelas e distribui pelas faturas mensais.</p></div></div>
+{% extends "base.html" %}{% block title %}Nova Compra no cartão{% endblock %}{% block content %}
+<div class="heading"><div><p class="eyebrow">COMPRA NO CRÉDITO</p><h1>Registrar Compra</h1><p class="muted">O aplicativo divide o valor em parcelas e distribui pelas faturas mensais.</p></div></div>
 <form class="panel form-grid" method="post">
 <label>Cartão<select name="card_id" required>{% for c in cards %}<option value="{{ c.id }}">{{ c.name }} •••• {{ c.last_four }}</option>{% endfor %}</select></label>
 <label>Descrição<input name="description" maxlength="180" required placeholder="Ex.: Eletrodoméstico"></label>
-<label>Data da compra<input type="date" name="purchase_date" value="{{ today }}" required></label>
-<label>Valor total (R$)<input name="total" inputmode="decimal" required placeholder="0,00"></label>
-<label>Número de parcelas<select name="installments_count">{% for n in range(1,49) %}<option value="{{ n }}" {% if n==1 %}selected{% endif %}>{{ n }}x</option>{% endfor %}</select></label>
-<label>Categoria<select name="category_id"><option value="">Sem categoria</option>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Data da Compra<input type="date" name="purchase_date" value="{{ today }}" required></label>
+<label>Valor Total (R$)<input name="total" inputmode="decimal" required placeholder="0,00"></label>
+<label>Número de Parcelas<select name="installments_count">{% for n in range(1,49) %}<option value="{{ n }}" {% if n==1 %}selected{% endif %}>{{ n }}x</option>{% endfor %}</select></label>
+<label>Categoria<select name="category_id"><option value="">Sem Categoria</option>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
 <label class="full">Observações<textarea name="notes" rows="3"></textarea></label>
 <div class="full"><p class="muted">Regra da versão 0.3: como o cartão fecha no último dia do mês, a primeira parcela entra na fatura do mês da compra, com vencimento no dia 07 do mês seguinte. Parcelas iguais; eventuais centavos restantes são distribuídos nas primeiras parcelas.</p></div>
-<div class="full actions"><button class="primary">Registrar compra e gerar parcelas</button><a class="secondary linkbtn" href="{{ url_for('main.cards') }}">Cancelar</a></div>
+<div class="full actions"><button class="primary">Registrar Compra e Gerar Parcelas</button><a class="secondary linkbtn" href="{{ url_for('main.cards') }}">Cancelar</a></div>
 </form>
 {% endblock %}
