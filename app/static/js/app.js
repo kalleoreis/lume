@@ -1,1 +1,1 @@
-document.addEventListener("DOMContentLoaded",()=>{const b=document.querySelector("[data-menu]"),s=document.getElementById("sidebar");if(b&&s)b.addEventListener("click",()=>s.classList.toggle("open"));});
+document.addEventListener("DOMContentLoaded",()=>{const b=document.querySelector("[data-menu]"),s=document.getElementById("sidebar");if(b&&s)b.addEventListener("click",()=>s.classList.toggle("open"));const w=document.querySelector("[data-welcome]");if(w)setTimeout(()=>w.remove(),2600);});

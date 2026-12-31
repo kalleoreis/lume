@@ -91,3 +91,14 @@ th{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 .content>*:nth-child(5){animation-delay:.24s}
 .content>*:nth-child(n+6){animation-delay:.3s}
 @media (prefers-reduced-motion:reduce){.auth-card,.auth-card .brand b,.sidebar,.content>*{animation:none}}
+
+/* Abertura de boas-vindas após o login */
+@keyframes boasVindas{0%{opacity:1}72%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes linhaDourada{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(600px 320px at 50% 42%,var(--accentbg),var(--bg) 70%);animation:boasVindas 2.4s ease forwards;pointer-events:none}
+.welcome-inner{text-align:center;animation:surgir .7s cubic-bezier(.22,.8,.32,1) both;padding:24px}
+.welcome-inner .brand{margin-bottom:18px}
+.welcome-inner h1{font-size:38px}
+.welcome-inner h1 span{color:var(--accent)}
+.welcome-line{width:72px;height:2px;margin:20px auto 0;background:var(--accent);border-radius:2px;transform-origin:center;animation:linhaDourada .8s .35s cubic-bezier(.22,.8,.32,1) both}
+@media (prefers-reduced-motion:reduce){.welcome{display:none}}

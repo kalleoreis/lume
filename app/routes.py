@@ -45,7 +45,7 @@ def setup():
         if not u: flash("Informe o seu nome.","error")
         else:
             user=User(username=u,password_hash=""); db.session.add(user); db.session.commit()
-            session["uid"]=user.id; return redirect(url_for("main.dashboard"))
+            session["uid"]=user.id; session["welcome_name"]=user.username; return redirect(url_for("main.dashboard"))
     return render_template("setup.html")
 @bp.route("/login",methods=["GET","POST"])
 def login():
@@ -54,7 +54,7 @@ def login():
         nome=request.form.get("username","").strip().casefold()
         user=next((u for u in User.query.all() if u.username.casefold()==nome),None)
         if user:
-            session.clear(); session["uid"]=user.id; return redirect(url_for("main.dashboard"))
+            session.clear(); session["uid"]=user.id; session["welcome_name"]=user.username; return redirect(url_for("main.dashboard"))
         flash("Nome não encontrado. Use o mesmo nome do primeiro acesso.","error")
     return render_template("login.html")
 @bp.post("/logout")
@@ -92,7 +92,7 @@ def dashboard():
                 if m.occurred_on.year==today.year and m.occurred_on.month==today.month)
     expense=sum(t.amount_cents for t in month if t.kind=="expense")
     expense+=sum(i.amount_cents for i in CardInstallment.query.filter_by(due_month=date(today.year,today.month,1)).all())
-    return render_template("dashboard.html",accounts=accounts,balances=balances,pocket_total=brl(sum(pb.values())),total=brl(total),
+    return render_template("dashboard.html",welcome_name=session.pop("welcome_name",None),accounts=accounts,balances=balances,pocket_total=brl(sum(pb.values())),total=brl(total),
         tx_count=len(txs),income=brl(income),expense=brl(expense),month_net=brl(income-expense))
 @bp.route("/accounts")
 @protected
