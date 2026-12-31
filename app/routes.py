@@ -34,7 +34,7 @@ def protected(fn):
     return w
 
 @bp.app_context_processor
-def globals_(): return {"theme":val("theme","dark"),"types":TYPES,"methods":METHODS,"money":brl}
+def globals_(): return {"theme":val("theme","dark"),"types":TYPES,"methods":METHODS,"money":brl,"authenticated":auth()}
 @bp.route("/")
 def index():
     if not User.query.first(): return redirect(url_for("main.setup"))
@@ -51,6 +51,7 @@ def setup():
     return render_template("setup.html")
 @bp.route("/login",methods=["GET","POST"])
 def login():
+    if auth(): return redirect(url_for("main.dashboard"))
     if not User.query.first(): return redirect(url_for("main.setup"))
     if request.method=="POST":
         nome=request.form.get("username","").strip().casefold()
