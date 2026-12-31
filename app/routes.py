@@ -61,18 +61,6 @@ def login():
         flash("Nome não encontrado. Use o mesmo nome do primeiro acesso.","error")
     return render_template("login.html",users=User.query.order_by(User.username).all())
 
-@bp.route("/register",methods=["GET","POST"])
-def register():
-    if request.method=="POST":
-        nome=request.form.get("username","").strip()
-        if not nome:
-            flash("Informe o nome do novo usuário.","error")
-        elif any(u.username.casefold()==nome.casefold() for u in User.query.all()):
-            flash("Já existe um usuário com esse nome. Selecione-o na aba Entrar.","error")
-        else:
-            user=User(username=nome,password_hash=""); db.session.add(user); db.session.commit()
-            start_session(user); return redirect(url_for("main.dashboard"))
-    return render_template("register.html")
 @bp.post("/logout")
 @protected
 def logout(): session.clear(); return redirect(url_for("main.login"))
