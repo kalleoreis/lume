@@ -384,25 +384,27 @@ def pocket_form(pid=None):
     if request.method=="POST":
         try:
             name=request.form.get("name","").strip()
-            account=Account.query.filter_by(id=int(request.form.get("parent_account_id","0")),active=True).first()
+            parent_raw=request.form.get("parent_account_id","none")
+            account=None if parent_raw in ("","none") else Account.query.filter_by(id=int(parent_raw),active=True).first()
             opening_raw=request.form.get("opening_balance","").strip()
             opening=0 if opening_raw in ("","0","0,00","0.00") else to_cents(opening_raw)
             cdi=float(request.form.get("annual_cdi_percent","0").replace(",","."))
             multiplier=float(request.form.get("cdi_multiplier_percent","120").replace(",","."))
             if not name: raise ValueError("Informe um nome para a Caixinha.")
-            if not account: raise ValueError("Selecione a conta do Mercado Pago.")
+            if parent_raw not in ("","none") and not account: raise ValueError("Selecione uma conta válida ou a opção sem conta vinculada.")
             if cdi<0 or cdi>100: raise ValueError("Informe uma taxa CDI anual válida entre 0 e 100%.")
             if multiplier<=0 or multiplier>1000: raise ValueError("O percentual remunerado do CDI deve ficar entre 0 e 1.000%.")
             if pocket:
                 has_movements=PocketMovement.query.filter_by(pocket_id=pocket.id).first()
-                if has_movements and account.id!=pocket.parent_account_id:
-                    raise ValueError("A conta vinculada não pode ser trocada depois de registrar movimentações.")
-                pocket.name=name; pocket.parent_account_id=account.id
+                new_parent_id=account.id if account else None
+                if has_movements and new_parent_id!=pocket.parent_account_id:
+                    raise ValueError("O vínculo com a conta não pode ser trocado depois de registrar movimentações.")
+                pocket.name=name; pocket.parent_account_id=new_parent_id
                 pocket.annual_cdi_percent=cdi
                 pocket.cdi_multiplier=multiplier/100
                 pocket.notes=request.form.get("notes","")
             else:
-                pocket=SavingsPocket(name=name,parent_account_id=account.id,opening_balance_cents=opening,annual_cdi_percent=cdi,cdi_multiplier=multiplier/100,notes=request.form.get("notes",""))
+                pocket=SavingsPocket(name=name,parent_account_id=account.id if account else None,opening_balance_cents=opening,annual_cdi_percent=cdi,cdi_multiplier=multiplier/100,notes=request.form.get("notes",""))
                 db.session.add(pocket)
             db.session.commit(); flash("Caixinha salva.","success"); return redirect(url_for("main.pockets"))
         except (ValueError,TypeError) as e: db.session.rollback(); flash(str(e),"error")
@@ -421,8 +423,8 @@ def pocket_movement(pid):
             description=request.form.get("description","").strip() or {"deposit":"Aporte","withdrawal":"Retirada","yield_real":"Rendimento real"}[kind]
             current=pocket_balance(pocket,pocket.movements)
             if kind=="withdrawal" and amount>current: raise ValueError("A retirada supera o saldo disponível na Caixinha.")
-            if kind in ("deposit","withdrawal"):
-                # Validar saldo da conta principal do Mercado Pago antes de aportar.
+            if kind=="deposit" and pocket.parent_account:
+                # Validar saldo da conta vinculada antes de aportar.
                 account=pocket.parent_account
                 accounts=Account.query.filter_by(active=True).all()
                 base_bal=account_balances(accounts,Transaction.query.all())
@@ -436,8 +438,8 @@ def pocket_movement(pid):
                 if not target or target.id==pocket.id: raise ValueError("Escolha outra Caixinha de destino válida.")
             notes=request.form.get("notes","")
             if target:
-                db.session.add(PocketMovement(pocket_id=pocket.id,kind="withdrawal",amount_cents=amount,occurred_on=occurred,description=description if request.form.get("description","").strip() else f"Transferência para {target.name}",notes=notes))
-                db.session.add(PocketMovement(pocket_id=target.id,kind="deposit",amount_cents=amount,occurred_on=occurred,description=f"Transferência de {pocket.name}",notes=notes))
+                db.session.add(PocketMovement(pocket_id=pocket.id,kind="transfer_out",amount_cents=amount,occurred_on=occurred,description=description if request.form.get("description","").strip() else f"Transferência para {target.name}",notes=notes))
+                db.session.add(PocketMovement(pocket_id=target.id,kind="transfer_in",amount_cents=amount,occurred_on=occurred,description=f"Transferência de {pocket.name}",notes=notes))
                 db.session.commit(); flash(f"Transferência registrada para a Caixinha {target.name}.","success")
             else:
                 db.session.add(PocketMovement(pocket_id=pocket.id,kind=kind,amount_cents=amount,occurred_on=occurred,description=description,notes=notes))

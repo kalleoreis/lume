@@ -32,9 +32,9 @@ def account_balances(accounts, transactions):
 def pocket_balance(pocket, movements):
     balance=pocket.opening_balance_cents
     for m in movements:
-        if m.kind=="deposit" or m.kind=="yield_real":
+        if m.kind in ("deposit","yield_real","transfer_in"):
             balance+=m.amount_cents
-        elif m.kind=="withdrawal":
+        elif m.kind in ("withdrawal","transfer_out"):
             balance-=m.amount_cents
     return balance
 
