@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{const b=document.querySelector("[data-menu]"),s=document.getElementById("sidebar");if(b&&s)b.addEventListener("click",()=>s.classList.toggle("open"));});

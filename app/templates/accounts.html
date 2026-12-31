@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Contas{% endblock %}{% block content %}
+<div class="heading"><div><p class="eyebrow">ESTRUTURA</p><h1>Contas</h1><p class="muted">O saldo atual considera os lançamentos feitos desde o saldo de abertura.</p></div><a class="primary linkbtn" href="{{ url_for('main.account_form') }}">＋ Nova conta</a></div>
+<div class="account-list">{% for a in accounts %}<article><div class="symbol">▤</div><div><b>{{ a.name }}</b><small>{{ a.institution or types[a.account_type] }} · {{ 'Ativa' if a.active else 'Inativa' }}</small></div><strong>{{ money(balances.get(a.id,a.balance_cents)) }}</strong><a href="{{ url_for('main.account_form',aid=a.id) }}">Editar</a><form method="post" action="{{ url_for('main.toggle',aid=a.id) }}"><button class="secondary">{{ 'Desativar' if a.active else 'Ativar' }}</button></form></article>{% else %}<div class="empty"><p>Nenhuma conta cadastrada.</p></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Movimentação da Caixinha{% endblock %}{% block content %}
+<div class="heading"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h1>{{ pocket.name }}</h1><p class="muted">Conta vinculada: {{ pocket.parent_account.name }}</p></div></div>
+<form class="panel form-grid" method="post">
+<label>Tipo<select name="kind" required><option value="deposit">Aporte (sai do saldo principal)</option><option value="withdrawal">Retirada (volta ao saldo principal)</option><option value="yield_real">Rendimento real creditado na Caixinha</option></select></label>
+<label>Valor (R$)<input name="amount" inputmode="decimal" required placeholder="0,00"></label>
+<label>Data<input type="date" name="occurred_on" value="{{ today }}" required></label>
+<label>Descrição<input name="description" maxlength="180" placeholder="Ex.: Aporte mensal / rendimento do mês"></label>
+<label class="full">Observações<textarea name="notes" rows="3"></textarea></label>
+<div class="full"><p class="muted">Aporte reduz a conta principal vinculada e aumenta a Caixinha. Retirada faz o inverso. Rendimento real aumenta somente a Caixinha. Não lance o mesmo aporte ou retirada novamente como transferência comum.</p></div>
+<div class="full actions"><button class="primary">Salvar movimentação</button><a class="secondary linkbtn" href="{{ url_for('main.pockets') }}">Cancelar</a></div>
+</form>
+{% endblock %}

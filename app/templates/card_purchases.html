@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Compras no cartão{% endblock %}{% block content %}
+<div class="heading"><div><p class="eyebrow">HISTÓRICO</p><h1>Compras no cartão</h1></div><a class="primary linkbtn" href="{{ url_for('main.card_purchase_form') }}">＋ Nova compra</a></div>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Compra</th><th>Cartão</th><th>Parcelamento</th><th>Valor total</th></tr></thead><tbody>{% for p in items %}<tr><td>{{ p.purchase_date.strftime('%d/%m/%Y') }}</td><td><b>{{ p.description }}</b>{% if p.category %}<small>{{ p.category.name }}</small>{% endif %}</td><td>{{ p.card.name }} •••• {{ p.card.last_four }}</td><td>{{ p.installments_count }}x</td><td>{{ money(p.total_cents) }}</td></tr>{% else %}<tr><td colspan="5">Nenhuma compra registrada.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

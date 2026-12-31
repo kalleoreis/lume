@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Cartão{% endblock %}{% block content %}
+<div class="heading"><div><p class="eyebrow">CARTÃO</p><h1>{{ 'Editar cartão' if c else 'Cadastrar cartão' }}</h1></div></div>
+<form class="panel form-grid" method="post">
+<label>Nome<input name="name" required value="{{ c.name if c else 'Ourocard' }}"></label>
+<label>Bandeira<select name="brand"><option {% if not c or c.brand=='Visa' %}selected{% endif %}>Visa</option><option {% if c and c.brand=='Mastercard' %}selected{% endif %}>Mastercard</option><option {% if c and c.brand=='Elo' %}selected{% endif %}>Elo</option><option {% if c and c.brand=='Outra' %}selected{% endif %}>Outra</option></select></label>
+<label>Últimos 4 dígitos<input name="last_four" maxlength="4" minlength="4" pattern="[0-9]{4}" required value="{{ c.last_four if c else '9007' }}"></label>
+<label>Limite total (R$)<input name="limit" inputmode="decimal" required value="{{ ('%.2f'|format(c.limit_cents/100)).replace('.',',') if c else '15900,00' }}"></label>
+<label>Dia de fechamento<input type="number" name="closing_day" min="1" max="31" value="{{ c.closing_day if c else 31 }}" required></label>
+<label>Dia de vencimento<input type="number" name="due_day" min="1" max="31" value="{{ c.due_day if c else 7 }}" required></label>
+<div class="full actions"><button class="primary">Salvar cartão</button><a class="secondary linkbtn" href="{{ url_for('main.cards') }}">Cancelar</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Categorias{% endblock %}{% block content %}
+<div class="heading"><div><p class="eyebrow">ORGANIZAÇÃO</p><h1>Categorias</h1><p class="muted">Crie categorias para classificar suas receitas e despesas.</p></div></div>
+<form class="panel inline-form" method="post"><label>Nome<input name="name" maxlength="80" required placeholder="Ex.: Pets, academia"></label><label>Aplicação<select name="kind"><option value="expense">Despesa</option><option value="income">Receita</option><option value="both">Ambas</option></select></label><button class="primary">＋ Adicionar categoria</button></form>
+<div class="account-list">{% for c in items %}<article><div class="symbol">▧</div><div><b>{{ c.name }}</b><small>{{ {'income':'Receita','expense':'Despesa','both':'Receita e despesa'}[c.kind] }} · {{ 'Ativa' if c.active else 'Inativa' }}</small></div><form method="post" action="{{ url_for('main.category_toggle',cid=c.id) }}"><button class="secondary">{{ 'Desativar' if c.active else 'Ativar' }}</button></form></article>{% endfor %}</div>
+{% endblock %}
