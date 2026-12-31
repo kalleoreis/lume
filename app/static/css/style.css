@@ -71,3 +71,9 @@ html[data-theme=light]{--accent:#8f6f35;--accentbg:#f3ead3}
 .stats article:first-child{border-color:#c9a86a}
 .sidebar nav a.active{box-shadow:inset 3px 0 0 #c9a86a}
 input:focus,select:focus,textarea:focus{border-color:#c9a86a}
+
+/* Tipografia: Manrope nos títulos e destaques, Inter nos textos */
+h1,h2,.brand,.stats strong,.eyebrow,.primary,.secondary,.linkbtn,th{font-family:Manrope,Inter,"Segoe UI",sans-serif}
+.primary,.secondary,.linkbtn{text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+th{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.eyebrow{letter-spacing:.14em}
