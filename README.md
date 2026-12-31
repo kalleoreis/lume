@@ -1,44 +1,47 @@
-# App Financeiro — versão 0.4
+# ✦ Lume
 
-A versão 0.4 acrescenta o controle individual das Caixinhas do Mercado Pago.
+Aplicativo financeiro pessoal, local e sem senha. Você abre, informa o seu nome e cuida das suas contas, movimentações, cartões, faturas e caixinhas de reserva — tudo guardado no seu próprio computador, sem nuvem e sem cadastro em serviço nenhum.
 
-## Atualização sem perder dados
-1. Abra a versão 0.3 e faça um backup pelo aplicativo.
-2. Extraia este ZIP em uma pasta nova.
-3. Copie `data/financeiro.db` da versão 0.3 para `data/` desta versão, substituindo o banco vazio, se houver.
-4. Execute `Instalar_App_Financeiro.bat` e depois `Iniciar_App_Financeiro.bat`.
-5. Entre com o mesmo usuário e senha.
+## O que ele faz
 
-A nova versão cria as tabelas de Caixinhas ao iniciar e mantém contas, receitas, despesas, categorias, cartões, compras e faturas existentes.
+- **Visão Geral** com patrimônio, receitas, despesas e resultado do mês.
+- **Contas** correntes, digitais, carteiras e reservas, com saldo consolidado.
+- **Movimentações** de receita, despesa e transferência, com categorias próprias.
+- **Cartões de Crédito e Faturas**, com compras parceladas e pagamento de fatura.
+- **Caixinhas** de qualquer instituição (Mercado Pago, Nubank, Inter...), vinculadas a uma conta ou avulsas, para dinheiro externo.
+  - Aporte, retirada e transferência entre caixinhas.
+  - Rendimento projetado a partir da remuneração contratada (ex.: 120% do CDI).
+  - **CDI atualizado automaticamente** pela API pública do Banco Central do Brasil, sem chave de API.
+  - Registro do rendimento real creditado, conforme o extrato da instituição.
+- **Backups** locais do banco de dados, com restauração pela própria tela.
+- Tema escuro azul meia-noite com dourado champanhe, menu lateral recolhível e modo claro.
 
-## O que há de novo
-- Caixinhas com nome próprio e conta principal vinculada.
-- Saldo inicial individual.
-- Aportes: diminuem o saldo disponível da conta principal e aumentam a Caixinha.
-- Retiradas: diminuem a Caixinha e devolvem o valor à conta principal.
-- Registro separado de rendimento real creditado.
-- Saldo consolidado: conta principal + Caixinhas, sem contar duas vezes os aportes.
-- Projeção de rendimento para 30 dias usando CDI anual informado manualmente e multiplicador de 120% do CDI.
-- Dashboard passa a exibir o total nas Caixinhas.
+## Como usar (Windows)
 
-## Atenção ao cadastrar
-O saldo da conta principal do Mercado Pago deve representar somente o dinheiro disponível fora das Caixinhas. Informe o saldo de cada Caixinha separadamente. Assim, o patrimônio consolidado soma corretamente a carteira principal e as reservas, sem duplicação.
+1. Instale o [Python](https://www.python.org/downloads/) marcando a opção de adicioná-lo ao PATH.
+2. Baixe ou clone este repositório.
+3. Execute `Instalar_App_Financeiro.bat` uma única vez — ele cria o ambiente e instala as dependências.
+4. Para abrir o Lume no dia a dia, execute `Iniciar_App_Financeiro.bat`. O navegador abre em `http://127.0.0.1:5000`.
+5. No primeiro acesso, o Lume pergunta o seu nome. Não há senha: é um aplicativo pessoal, feito para rodar só no seu computador.
 
-Se o saldo de abertura da conta Mercado Pago na versão anterior incluía o dinheiro já guardado nas Caixinhas, ajuste esse saldo antes de começar a lançar aportes/retiradas, para que ele represente apenas o saldo livre na conta principal.
+Para parar, feche a janela preta do servidor.
 
-## Sobre rendimentos
-- O CDI é informado manualmente; esta versão não consulta a internet.
-- A projeção de 120% do CDI é aproximada, com juros compostos, e não representa promessa de rendimento.
-- Registre como rendimento real somente o valor efetivamente creditado, conforme extrato do Mercado Pago.
-- Impostos, IOF, carência, datas de crédito e regras do produto podem alterar o valor líquido recebido.
-- Não registre rendimento estimado como rendimento real.
+## Seus dados ficam com você
 
-## Testes e segurança
-Os arquivos Python foram verificados quanto à sintaxe, mas esta versão ainda precisa de testes práticos no Windows. Confira os saldos com o extrato oficial e faça backups regulares. Não há integração automática com Mercado Pago.
+- O banco de dados (`data/financeiro.db`) e os backups são criados **na sua máquina** e nunca são enviados ao GitHub — o `.gitignore` do projeto bloqueia esses arquivos.
+- Se você usar o Lume em dois computadores, o código sincroniza pelo GitHub, mas os dados de cada máquina continuam separados. Para levar os dados de um computador ao outro, use o backup do próprio aplicativo.
+- A chave interna que assina a sessão de login é gerada automaticamente na primeira abertura de cada instalação e fica guardada localmente, fora do repositório.
 
+## Atenção
 
-## Ajustes da correção 0.4.1
-- Separação entre CDI anual de referência (ex.: 10% a.a.) e remuneração contratada da Caixinha (ex.: 120% do CDI).
-- O percentual de remuneração agora aceita valores acima de 100%, até 1.000%.
-- A exclusão de Caixinha está disponível na listagem, com confirmação.
-- Por segurança, só é possível excluir uma Caixinha com saldo atual zero e saldo inicial zero. Se houver saldo ou histórico que precise ser preservado, retire o dinheiro e/ou desative a Caixinha. A exclusão remove o histórico individual dela.
+- O Lume foi feito para uso **local e pessoal**. Não exponha o aplicativo na internet sem antes adicionar autenticação com senha.
+- A projeção de rendimento das caixinhas é uma estimativa com juros compostos e não representa promessa de rendimento. Impostos, IOF, carência e regras de cada instituição alteram o valor líquido recebido. Registre como rendimento real somente o valor efetivamente creditado.
+- Faça backups regulares pela tela de Backups.
+
+## Tecnologia
+
+Python + Flask + SQLite, com HTML, CSS e JavaScript próprios. Fontes Manrope e Inter.
+
+## Licença
+
+MIT — veja o arquivo [LICENSE](LICENSE).

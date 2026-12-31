@@ -7,3 +7,4 @@ data/
 backups/
 *.db
 *.sqlite*
+.secret_key
