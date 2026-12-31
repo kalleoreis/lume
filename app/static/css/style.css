@@ -61,3 +61,13 @@ td.income{color:#7fb8a4}td.expense{color:#f0a49c}
 .flash.success{background:#17352b;color:#a7d7c5}
 .flash.error{background:#3a1512;color:#f0a49c}
 .danger{background:#b42318;border-color:#d64541}
+
+/* Destaque dourado champanhe sobre a base meia-noite */
+:root{--accent:#d6b878;--accentbg:#2a2417}
+html[data-theme=light]{--accent:#8f6f35;--accentbg:#f3ead3}
+.brand b{background:#c9a86a;color:#211a0d}
+.primary{background:#c9a86a;color:#211a0d}
+.primary:hover{background:#d6b878}
+.stats article:first-child{border-color:#c9a86a}
+.sidebar nav a.active{box-shadow:inset 3px 0 0 #c9a86a}
+input:focus,select:focus,textarea:focus{border-color:#c9a86a}
