@@ -2,7 +2,6 @@ from pathlib import Path
 from datetime import date, datetime
 from functools import wraps
 from flask import Blueprint,render_template,request,redirect,url_for,flash,session
-from werkzeug.security import generate_password_hash,check_password_hash
 from werkzeug.utils import secure_filename
 from . import db
 from .models import User,Account,Setting,Category,Transaction,CreditCard,CardPurchase,CardInstallment,CardPayment,SavingsPocket,PocketMovement
@@ -41,22 +40,21 @@ def index():
 def setup():
     if User.query.first(): return redirect(url_for("main.login"))
     if request.method=="POST":
-        u=request.form.get("username","").strip(); p=request.form.get("password","")
-        if not u: flash("Informe o usuário.","error")
-        elif len(p)<10: flash("A senha deve ter pelo menos 10 caracteres.","error")
-        elif p!=request.form.get("confirm",""): flash("As senhas não conferem.","error")
+        u=request.form.get("username","").strip()
+        if not u: flash("Informe o seu nome.","error")
         else:
-            user=User(username=u,password_hash=generate_password_hash(p)); db.session.add(user); db.session.commit()
+            user=User(username=u,password_hash=""); db.session.add(user); db.session.commit()
             session["uid"]=user.id; return redirect(url_for("main.dashboard"))
     return render_template("setup.html")
 @bp.route("/login",methods=["GET","POST"])
 def login():
     if not User.query.first(): return redirect(url_for("main.setup"))
     if request.method=="POST":
-        user=User.query.filter_by(username=request.form.get("username","").strip()).first()
-        if user and check_password_hash(user.password_hash,request.form.get("password","")):
+        nome=request.form.get("username","").strip().casefold()
+        user=next((u for u in User.query.all() if u.username.casefold()==nome),None)
+        if user:
             session.clear(); session["uid"]=user.id; return redirect(url_for("main.dashboard"))
-        flash("Usuário ou senha incorretos.","error")
+        flash("Nome não encontrado. Use o mesmo nome do primeiro acesso.","error")
     return render_template("login.html")
 @bp.post("/logout")
 @protected
