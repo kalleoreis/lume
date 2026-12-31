@@ -1,7 +1,7 @@
 from pathlib import Path
 from datetime import date, datetime
 from functools import wraps
-from flask import Blueprint,render_template,request,redirect,url_for,flash,session
+from flask import Blueprint,render_template,request,redirect,url_for,flash,session,current_app
 from werkzeug.utils import secure_filename
 from . import db
 from .models import User,Account,Setting,Category,Transaction,CreditCard,CardPurchase,CardInstallment,CardPayment,SavingsPocket,PocketMovement
@@ -23,7 +23,9 @@ def setval(k,v):
     if x: x.value=str(v)
     else: db.session.add(Setting(key=k,value=str(v)))
     db.session.commit()
-def auth(): return bool(session.get("uid"))
+def auth(): return bool(session.get("uid")) and session.get("boot_id")==current_app.config.get("BOOT_ID")
+def start_session(user):
+    session.clear(); session["uid"]=user.id; session["boot_id"]=current_app.config.get("BOOT_ID"); session["welcome_name"]=user.username
 def protected(fn):
     @wraps(fn)
     def w(*a,**kw):
@@ -45,7 +47,7 @@ def setup():
         if not u: flash("Informe o seu nome.","error")
         else:
             user=User(username=u,password_hash=""); db.session.add(user); db.session.commit()
-            session["uid"]=user.id; session["welcome_name"]=user.username; return redirect(url_for("main.dashboard"))
+            start_session(user); return redirect(url_for("main.dashboard"))
     return render_template("setup.html")
 @bp.route("/login",methods=["GET","POST"])
 def login():
@@ -54,9 +56,22 @@ def login():
         nome=request.form.get("username","").strip().casefold()
         user=next((u for u in User.query.all() if u.username.casefold()==nome),None)
         if user:
-            session.clear(); session["uid"]=user.id; session["welcome_name"]=user.username; return redirect(url_for("main.dashboard"))
+            start_session(user); return redirect(url_for("main.dashboard"))
         flash("Nome não encontrado. Use o mesmo nome do primeiro acesso.","error")
-    return render_template("login.html")
+    return render_template("login.html",users=User.query.order_by(User.username).all())
+
+@bp.route("/register",methods=["GET","POST"])
+def register():
+    if request.method=="POST":
+        nome=request.form.get("username","").strip()
+        if not nome:
+            flash("Informe o nome do novo usuário.","error")
+        elif any(u.username.casefold()==nome.casefold() for u in User.query.all()):
+            flash("Já existe um usuário com esse nome. Selecione-o na aba Entrar.","error")
+        else:
+            user=User(username=nome,password_hash=""); db.session.add(user); db.session.commit()
+            start_session(user); return redirect(url_for("main.dashboard"))
+    return render_template("register.html")
 @bp.post("/logout")
 @protected
 def logout(): session.clear(); return redirect(url_for("main.login"))

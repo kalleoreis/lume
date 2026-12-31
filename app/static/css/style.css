@@ -102,3 +102,14 @@ th{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 .welcome-inner h1 span{color:var(--accent)}
 .welcome-line{width:72px;height:2px;margin:20px auto 0;background:var(--accent);border-radius:2px;transform-origin:center;animation:linhaDourada .8s .35s cubic-bezier(.22,.8,.32,1) both}
 @media (prefers-reduced-motion:reduce){.welcome{display:none}}
+
+/* Abas e seleção de usuário no acesso */
+.auth-tabs{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:5px;margin-bottom:24px}
+.auth-tabs a,.auth-tabs span{flex:1;text-align:center;padding:9px;border-radius:8px;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.auth-tabs .active{background:var(--accent);color:#211a0d}
+html[data-theme=light] .auth-tabs .active{color:#fff}
+.user-select{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.user-chip{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.user-chip:hover{border-color:var(--accent)}
+.user-chip.selected{border-color:var(--accent);background:var(--accentbg)}
+.user-chip .avatar{margin:0;width:30px;height:30px;background:var(--accent);color:#211a0d;font-weight:800}

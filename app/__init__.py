@@ -1,3 +1,4 @@
+import uuid
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from config import Config
@@ -5,6 +6,7 @@ db = SQLAlchemy()
 def create_app(test_config=None):
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.config["BOOT_ID"]=uuid.uuid4().hex
     if test_config: app.config.update(test_config)
     db.init_app(app)
     from .routes import bp
