@@ -384,6 +384,7 @@ def pocket_form(pid=None):
     if request.method=="POST":
         try:
             name=request.form.get("name","").strip()
+            institution=request.form.get("institution","").strip() or "Mercado Pago"
             parent_raw=request.form.get("parent_account_id","none")
             account=None if parent_raw in ("","none") else Account.query.filter_by(id=int(parent_raw),active=True).first()
             opening_raw=request.form.get("opening_balance","").strip()
@@ -399,12 +400,12 @@ def pocket_form(pid=None):
                 new_parent_id=account.id if account else None
                 if has_movements and new_parent_id!=pocket.parent_account_id:
                     raise ValueError("O vínculo com a conta não pode ser trocado depois de registrar movimentações.")
-                pocket.name=name; pocket.parent_account_id=new_parent_id
+                pocket.name=name; pocket.institution=institution; pocket.parent_account_id=new_parent_id
                 pocket.annual_cdi_percent=cdi
                 pocket.cdi_multiplier=multiplier/100
                 pocket.notes=request.form.get("notes","")
             else:
-                pocket=SavingsPocket(name=name,parent_account_id=account.id if account else None,opening_balance_cents=opening,annual_cdi_percent=cdi,cdi_multiplier=multiplier/100,notes=request.form.get("notes",""))
+                pocket=SavingsPocket(name=name,institution=institution,parent_account_id=account.id if account else None,opening_balance_cents=opening,annual_cdi_percent=cdi,cdi_multiplier=multiplier/100,notes=request.form.get("notes",""))
                 db.session.add(pocket)
             db.session.commit(); flash("Caixinha salva.","success"); return redirect(url_for("main.pockets"))
         except (ValueError,TypeError) as e: db.session.rollback(); flash(str(e),"error")

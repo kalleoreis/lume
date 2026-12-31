@@ -13,6 +13,7 @@ def create_app(test_config=None):
         from .models import User, Setting, CreditCard
         db.create_all()
         _migrate_pocket_parent_optional()
+        _migrate_pocket_institution()
         for k,v in {"theme":"dark","backup_folder":str(Config.BACKUP_DIR),"daily_backup":"1","last_backup":""}.items():
             if not Setting.query.filter_by(key=k).first():
                 db.session.add(Setting(key=k,value=v))
@@ -50,3 +51,17 @@ def _migrate_pocket_parent_optional():
         conn.exec_driver_sql("DROP TABLE savings_pocket_old")
         conn.commit()
         conn.exec_driver_sql("PRAGMA foreign_keys=ON")
+
+
+def _migrate_pocket_institution():
+    """Adiciona a instituição da Caixinha; as existentes eram do Mercado Pago."""
+    if db.engine.dialect.name != "sqlite":
+        return
+    with db.engine.connect() as conn:
+        cols = [c[1] for c in conn.exec_driver_sql("PRAGMA table_info(savings_pocket)").fetchall()]
+        if cols and "institution" not in cols:
+            conn.exec_driver_sql(
+                "ALTER TABLE savings_pocket ADD COLUMN institution VARCHAR(80) "
+                "NOT NULL DEFAULT 'Mercado Pago'"
+            )
+            conn.commit()

@@ -96,6 +96,7 @@ class CardPayment(db.Model):
 class SavingsPocket(db.Model):
     id=db.Column(db.Integer,primary_key=True)
     name=db.Column(db.String(100),nullable=False)
+    institution=db.Column(db.String(80),nullable=False,default="Mercado Pago")
     parent_account_id=db.Column(db.Integer,db.ForeignKey("account.id"),nullable=True)
     opening_balance_cents=db.Column(db.Integer,nullable=False,default=0)
     annual_cdi_percent=db.Column(db.Numeric(8,4),nullable=False,default=0)
