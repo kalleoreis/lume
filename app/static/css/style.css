@@ -46,3 +46,18 @@ tbody tr{transition:background .12s}
 tbody tr:hover{background:var(--panel2)}
 td.income{color:#34d399}td.expense{color:#fb7185}
 .eyebrow{color:var(--accent2)}
+
+/* Tema Meia-noite e vinho — paleta Luxury (Adobe Color) */
+:root{--bg:#0e1126;--panel:#151a33;--panel2:#1e2442;--line:#2c3352;--text:#f2f3fa;--muted:#ababab;--accent:#e0524a;--accent2:#ababab;--accentbg:#2a1218;--shadow:0 18px 50px #0008}
+html[data-theme=light]{--bg:#f4f4f6;--panel:#ffffff;--panel2:#ececf1;--line:#d8d8e0;--text:#0d0d0d;--muted:#5a5e6a;--accent:#8c0e03;--accent2:#333740;--accentbg:#f7e3e0;--shadow:0 18px 50px #0d0d0d14}
+.brand b{background:#8c0e03;color:#fff}
+.primary{background:#8c0e03;color:#fff}
+.primary:hover{background:#a31307;filter:none}
+.stats article:first-child{background:linear-gradient(140deg,var(--panel2),var(--panel));border-color:#8c0e03}
+.eyebrow{color:var(--muted)}
+.sidebar nav a.active{background:var(--accentbg);box-shadow:inset 3px 0 0 #c1271b}
+input:focus,select:focus,textarea:focus{border-color:#c1271b;box-shadow:0 0 0 3px var(--accentbg)}
+td.income{color:#7fb8a4}td.expense{color:#f0a49c}
+.flash.success{background:#17352b;color:#a7d7c5}
+.flash.error{background:#3a1512;color:#f0a49c}
+.danger{background:#b42318;border-color:#d64541}
