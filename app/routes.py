@@ -417,10 +417,25 @@ def pocket_movement(pid):
                 apply_pocket_cash_effects(base_bal)
                 wallet=base_bal.get(account.id,0)
                 if kind=="deposit" and amount>wallet: raise ValueError("Saldo insuficiente na conta principal para esse aporte.")
-            db.session.add(PocketMovement(pocket_id=pocket.id,kind=kind,amount_cents=amount,occurred_on=occurred,description=description,notes=request.form.get("notes","")))
-            db.session.commit(); flash("Movimentação da Caixinha registrada.","success"); return redirect(url_for("main.pockets"))
+            destination=request.form.get("destination","account")
+            target=None
+            if kind=="withdrawal" and destination.startswith("pocket:"):
+                target=SavingsPocket.query.filter_by(id=int(destination.split(":",1)[1])).first()
+                if not target or target.id==pocket.id: raise ValueError("Escolha outra Caixinha de destino válida.")
+            notes=request.form.get("notes","")
+            if target:
+                db.session.add(PocketMovement(pocket_id=pocket.id,kind="withdrawal",amount_cents=amount,occurred_on=occurred,description=description if request.form.get("description","").strip() else f"Transferência para {target.name}",notes=notes))
+                db.session.add(PocketMovement(pocket_id=target.id,kind="deposit",amount_cents=amount,occurred_on=occurred,description=f"Transferência de {pocket.name}",notes=notes))
+                db.session.commit(); flash(f"Transferência registrada para a Caixinha {target.name}.","success")
+            else:
+                db.session.add(PocketMovement(pocket_id=pocket.id,kind=kind,amount_cents=amount,occurred_on=occurred,description=description,notes=notes))
+                db.session.commit(); flash("Movimentação da Caixinha registrada.","success")
+            return redirect(url_for("main.pockets"))
         except (ValueError,TypeError) as e: db.session.rollback(); flash(str(e),"error")
-    return render_template("pocket_movement_form.html",pocket=pocket,today=date.today().isoformat())
+    current=pocket_balance(pocket,pocket.movements)
+    others=SavingsPocket.query.filter(SavingsPocket.id!=pocket.id).order_by(SavingsPocket.name).all()
+    amount_value=f"{current//100},{current%100:02d}" if request.args.get("all")=="1" and current>0 else ""
+    return render_template("pocket_movement_form.html",pocket=pocket,today=date.today().isoformat(),current=current,others=others,selected_kind=request.args.get("kind","deposit"),amount_value=amount_value)
 
 @bp.post("/pockets/<int:pid>/toggle")
 @protected
@@ -433,8 +448,8 @@ def pocket_toggle(pid):
 def pocket_delete(pid):
     pocket=SavingsPocket.query.get_or_404(pid)
     current=pocket_balance(pocket,pocket.movements)
-    if pocket.opening_balance_cents!=0 or current!=0:
-        flash("Para excluir, a Caixinha precisa estar com saldo atual zero e sem saldo inicial. Retire todo o dinheiro primeiro; se quiser preservar o histórico, desative-a.","error")
+    if current!=0:
+        flash("Para excluir, a Caixinha precisa estar com saldo atual zero. Use Retirar / transferir para tirar todo o dinheiro primeiro; se quiser preservar o histórico, desative-a.","error")
         return redirect(url_for("main.pockets"))
     # A exclusão só é permitida sem saldo pendente. O histórico dessa Caixinha será removido.
     PocketMovement.query.filter_by(pocket_id=pocket.id).delete()
