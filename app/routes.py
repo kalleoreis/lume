@@ -34,7 +34,9 @@ def protected(fn):
     return w
 
 @bp.app_context_processor
-def globals_(): return {"theme":val("theme","dark"),"types":TYPES,"methods":METHODS,"money":brl,"authenticated":auth()}
+def globals_():
+    user=User.query.get(session["uid"]) if auth() else None
+    return {"theme":val("theme","dark"),"types":TYPES,"methods":METHODS,"money":brl,"authenticated":auth(),"current_user_name":user.username if user else ""}
 @bp.route("/")
 def index():
     if not User.query.first(): return redirect(url_for("main.setup"))
