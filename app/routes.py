@@ -10,7 +10,7 @@ from .backup import create,backups,restore,folder
 from .cdi import update_cdi
 
 bp=Blueprint("main",__name__)
-TYPES={"checking":"Conta Corrente","digital":"Conta Digital","savings":"Caixinha / Reserva","wallet":"Carteira / Dinheiro"}
+TYPES={"checking":"Conta Corrente","digital":"Conta Digital","savings":"Caixinha · Reserva","wallet":"Carteira · Dinheiro"}
 METHODS={"pix":"PIX","debit":"Cartão de Débito","cash":"Dinheiro","transfer":"Transferência Bancária","boleto":"Boleto","other":"Outro"}
 DEFAULT_CATEGORIES=[
 ("Salário","income"),("Renda extra","income"),("Investimentos e rendimentos","income"),("Reembolso","income"),("Outras receitas","income"),
