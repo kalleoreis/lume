@@ -7,6 +7,7 @@ from . import db
 from .models import User,Account,Setting,Category,Transaction,CreditCard,CardPurchase,CardInstallment,CardPayment,SavingsPocket,PocketMovement
 from .finance import to_cents,brl,account_balances,pocket_balance,estimated_yield_cents
 from .backup import create,backups,restore,folder
+from .cdi import update_cdi
 
 bp=Blueprint("main",__name__)
 TYPES={"checking":"Conta corrente","digital":"Conta digital","savings":"Caixinha / reserva","wallet":"Carteira / dinheiro"}
@@ -354,6 +355,7 @@ def card_toggle(cid):
 @bp.route("/pockets")
 @protected
 def pockets():
+    cdi=update_cdi()
     items=SavingsPocket.query.order_by(SavingsPocket.active.desc(),SavingsPocket.name).all()
     balances=pocket_balances()
     today=date.today()
@@ -361,7 +363,17 @@ def pockets():
     for pocket in items:
         bal=balances[pocket.id]
         estimates[pocket.id]=estimated_yield_cents(bal,pocket.annual_cdi_percent,pocket.cdi_multiplier,30)
-    return render_template("pockets.html",items=items,balances=balances,estimates=estimates)
+    return render_template("pockets.html",items=items,balances=balances,estimates=estimates,cdi=cdi)
+
+@bp.post("/pockets/cdi/update")
+@protected
+def pocket_cdi_update():
+    cdi=update_cdi(force=True)
+    if cdi["rate"] is not None:
+        flash(f"Taxa CDI atualizada: {cdi['rate']:.2f}% ao ano (Banco Central, referência {cdi['date']}).".replace(".",","),"success")
+    else:
+        flash("Não foi possível consultar o Banco Central agora. Verifique a internet e tente de novo.","error")
+    return redirect(url_for("main.pockets"))
 
 @bp.route("/pockets/new",methods=["GET","POST"])
 @bp.route("/pockets/<int:pid>/edit",methods=["GET","POST"])
@@ -394,7 +406,7 @@ def pocket_form(pid=None):
                 db.session.add(pocket)
             db.session.commit(); flash("Caixinha salva.","success"); return redirect(url_for("main.pockets"))
         except (ValueError,TypeError) as e: db.session.rollback(); flash(str(e),"error")
-    return render_template("pocket_form.html",pocket=pocket,accounts=accounts)
+    return render_template("pocket_form.html",pocket=pocket,accounts=accounts,cdi=update_cdi())
 
 @bp.route("/pockets/<int:pid>/movement",methods=["GET","POST"])
 @protected
