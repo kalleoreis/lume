@@ -116,3 +116,16 @@ html[data-theme=light] .auth-tabs .active{color:#fff}
 
 /* Logo Lume */
 .brand b{background:var(--panel2);color:var(--accent);border:1px solid var(--accent);font-size:20px}
+
+/* Menu lateral recolhível */
+.sidebar{transition:width .32s cubic-bezier(.22,.8,.32,1),padding .32s ease}
+.sidebar nav a,.brand,.logout button{white-space:nowrap;overflow:hidden}
+.sidebar nav a span,.brand span,.logout button span,.sidebar small{transition:opacity .18s ease}
+.collapse-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:17px;line-height:1;transition:color .15s,border-color .15s}
+.collapse-btn:hover{color:var(--accent);border-color:var(--accent)}
+body.sidebar-collapsed .sidebar{width:78px;padding:25px 12px}
+body.sidebar-collapsed .sidebar nav a span,body.sidebar-collapsed .brand span,body.sidebar-collapsed .logout button span,body.sidebar-collapsed .sidebar small{opacity:0;display:none}
+body.sidebar-collapsed .sidebar nav a,body.sidebar-collapsed .logout button{text-align:center;padding:12px 0}
+body.sidebar-collapsed .brand{justify-content:center;margin-left:0;margin-right:0}
+@media(max-width:620px){.collapse-btn{display:none}body.sidebar-collapsed .sidebar{width:240px;padding:25px 16px}body.sidebar-collapsed .sidebar nav a span,body.sidebar-collapsed .brand span,body.sidebar-collapsed .logout button span,body.sidebar-collapsed .sidebar small{opacity:1;display:inline}body.sidebar-collapsed .sidebar nav a,body.sidebar-collapsed .logout button{text-align:left;padding:12px}}
+@media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
