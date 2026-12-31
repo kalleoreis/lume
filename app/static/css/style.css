@@ -113,3 +113,6 @@ html[data-theme=light] .auth-tabs .active{color:#fff}
 .user-chip:hover{border-color:var(--accent)}
 .user-chip.selected{border-color:var(--accent);background:var(--accentbg)}
 .user-chip .avatar{margin:0;width:30px;height:30px;background:var(--accent);color:#211a0d;font-weight:800}
+
+/* Logo Lume */
+.brand b{background:var(--panel2);color:var(--accent);border:1px solid var(--accent);font-size:20px}
