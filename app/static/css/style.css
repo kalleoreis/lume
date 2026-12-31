@@ -23,3 +23,26 @@ table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;
 
 /* Ação destrutiva — excluir Caixinha */
 .danger{padding:9px 12px;border:1px solid #a94b4b;border-radius:8px;color:#fff;background:#8f3030;cursor:pointer}
+
+/* Tema Azul petróleo premium */
+:root{--bg:#07141d;--panel:#0c1f2b;--panel2:#12303f;--line:#1d4358;--text:#eaf6fb;--muted:#93b4c4;--accent:#35c4b5;--accent2:#38bdf8;--accentbg:#0d3542;--shadow:0 18px 50px #0006}
+html[data-theme=light]{--bg:#eef6f8;--panel:#ffffff;--panel2:#e2eff3;--line:#cfe3ea;--text:#0b2531;--muted:#5b7a89;--accent:#0e7c86;--accent2:#0284c7;--accentbg:#d7f0f2;--shadow:0 18px 50px #0b253114}
+body{font:14px Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font-size:32px;font-weight:800}
+.stats strong,.account-list strong,table td{font-variant-numeric:tabular-nums}
+.stats strong{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.stats article,.panel,.account-list article,.table-wrap,.empty,.auth-card{border-radius:16px}
+.stats article:first-child{background:linear-gradient(140deg,var(--panel2),var(--panel));border-color:var(--accent)}
+.brand b{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04202b}
+.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04202b;transition:filter .15s,transform .15s}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.secondary,.linkbtn.secondary,.filters a{transition:background .15s,border-color .15s}
+.secondary:hover,.filters a:hover{border-color:var(--accent)}
+.sidebar nav a{transition:background .15s,color .15s}
+.sidebar nav a.active{background:var(--accentbg);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accentbg)}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--panel2)}
+td.income{color:#34d399}td.expense{color:#fb7185}
+.eyebrow{color:var(--accent2)}
