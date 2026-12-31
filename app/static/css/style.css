@@ -129,3 +129,12 @@ body.sidebar-collapsed .sidebar nav a,body.sidebar-collapsed .logout button{text
 body.sidebar-collapsed .brand{justify-content:center;margin-left:0;margin-right:0}
 @media(max-width:620px){.collapse-btn{display:none}body.sidebar-collapsed .sidebar{width:240px;padding:25px 16px}body.sidebar-collapsed .sidebar nav a span,body.sidebar-collapsed .brand span,body.sidebar-collapsed .logout button span,body.sidebar-collapsed .sidebar small{opacity:1;display:inline}body.sidebar-collapsed .sidebar nav a,body.sidebar-collapsed .logout button{text-align:left;padding:12px}}
 @media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+/* Ícones preenchidos do menu */
+.sidebar nav a{display:flex;align-items:center;gap:11px}
+.nav-ic{width:18px;height:18px;flex-shrink:0;fill:#8b93a7;transition:fill .15s ease}
+.nav-ic-hole{fill:#141a33}
+.sidebar nav a:hover .nav-ic{fill:#c9ccd8}
+.sidebar nav a.active .nav-ic{fill:#c9a86a}
+.sidebar nav a.active .nav-ic-hole{fill:#2a2417}
+body.sidebar-collapsed .sidebar nav a{justify-content:center}
